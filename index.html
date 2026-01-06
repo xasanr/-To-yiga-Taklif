@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sherzod & Manzura To'yiga Taklif</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #000;
+        color: #f5d36b;
+        text-align: center;
+        padding: 20px;
+    }
+    .card {
+        background: #111;
+        border: 1px solid #735f2d;
+        border-radius: 15px;
+        padding: 25px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+    }
+    h1 {
+        color: #f5d36b;
+        font-size: 28px;
+        margin-bottom: 5px;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+    #invite { font-size: 20px; margin: 15px 0; line-height: 1.5; }
+    #details { font-size: 16px; margin-bottom: 25px; }
+    .timer {
+        display: flex;
+        justify-content: space-between;
+        margin: 15px auto;
+        max-width: 320px;
+        font-size: 20px;
+    }
+    .timer div { text-align: center; }
+    .label { font-size: 12px; color: #c7b06a; }
+    #langBtn {
+        margin-top: 25px;
+        padding: 10px 20px;
+        background: #f5d36b;
+        border: none;
+        color: #000;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+    #langBtn:hover { background: #c1a44f; }
+    .gold-line {
+        width: 80%;
+        height: 2px;
+        background: linear-gradient(to right, transparent, gold, transparent);
+        margin: 20px auto;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💛 Sherzod & Manzura 💛</h1>
+    <div class="gold-line"></div>
+    <div id="invite"></div>
+    <div id="details"></div>
+    <div class="timer">
+        <div>
+            <div id="days">0</div>
+            <div id="daysLabel" class="label"></div>
+        </div>
+        <div>
+            <div id="hours">0</div>
+            <div id="hoursLabel" class="label"></div>
+        </div>
+        <div>
+            <div id="minutes">0</div>
+            <div id="minutesLabel" class="label"></div>
+        </div>
+        <div>
+            <div id="seconds">0</div>
+            <div id="secondsLabel" class="label"></div>
+        </div>
+    </div>
+    <button id="langBtn" onclick="changeLang()"></button>
+</div>
+
+<!-- Fon musiqa -->
+<audio id="bgMusic" autoplay loop>
+    <source src="SoundHelix-Song-1.mp3">
+    Sizning brauzeringiz audio tagini qo‘llab-quvvatlamaydi.
+</audio>
+
+<script>
+// ES5 JavaScript hamma brauzerlarda ishlaydi
+
+// Mehmon nomi
+var urlParams = new URLSearchParams(window.location.search);
+var guests = ["Hurmatli mehmon"];
+var guestName = urlParams.get('guest') || guests[0];
+
+// Til
+var lang = "uz";
+
+// Matnlar
+var texts = {
+    uz: {
+        invite: 'Hurmatli ' + guestName + ', sizni Sherzod & Manzura to‘yiga taklif qilamiz!',
+        details: 'Sana: 05.11.2025<br>Soat: 17:00<br>Manzil: Bog\'i Shomol.',
+        days: 'Kun', hours: 'Soat', minutes: 'Daqiqa', seconds: 'Soniya',
+        langBtn: 'Русский'
+    },
+    ru: {
+        invite: 'Уважаемый ' + guestName + ', приглашаем вас на свадьбу Шерзода и Манзуры!',
+        details: 'Дата: 05.11.2025<br>Время: 17:00<br>Место: Bog\'i Shomol',
+        days: 'День', hours: 'Час', minutes: 'Минута', seconds: 'Секунда',
+        langBtn: "O'zbekcha"
+    }
+};
+
+// Matnlarni yangilash
+function updateText() {
+    document.getElementById("invite").innerHTML = texts[lang].invite;
+    document.getElementById("details").innerHTML = texts[lang].details;
+
+    document.getElementById('daysLabel').innerHTML = texts[lang].days;
+    document.getElementById('hoursLabel').innerHTML = texts[lang].hours;
+    document.getElementById('minutesLabel').innerHTML = texts[lang].minutes;
+    document.getElementById('secondsLabel').innerHTML = texts[lang].seconds;
+
+    document.getElementById("langBtn").innerHTML = texts[lang].langBtn;
+}
+
+
+// Tilni almashtirish
+function changeLang() {
+    if (lang === "uz") { lang = "ru"; } else { lang = "uz"; }
+    updateText();
+}
+
+// Taymer
+var eventDate = new Date("2025-11-05T17:00:00").getTime();
+setInterval(function() {
+    var now = new Date().getTime();
+    var diff = eventDate - now;
+    if (diff < 0) diff = 0;
+
+    var days = Math.floor(diff / (1000*60*60*24));
+    var hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    var minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+    var seconds = Math.floor((diff % (1000*60)) / 1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+}, 1000);
+
+// Sahifa yuklanganda
+window.onload = updateText;
+</script>
+
+</body>
+</html>
